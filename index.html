@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="대한민국 대표 스마트-그린 도시 세종특별자치시로 떠나는 여행! 나만의 맞춤형 여행 코스를 실시간으로 계획하고 인쇄할 수 있는 프리미엄 여행 가이드 & 플래너입니다.">
+    
+    <!-- Open Graph (SNS) Meta Tags -->
+    <meta property="og:title" content="세종특별자치시 스마트 여행 플래너 | SEJONG TOUR">
+    <meta property="og:description" content="대한민국 대표 스마트-그린 도시 세종특별자치시를 탐색하고 나만의 맞춤형 여행 일정을 직접 만들어보세요.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/hero.png">
+    
+    <!-- Title -->
+    <title>SEJONG TOUR | 세종특별자치시 스마트 여행 가이드 & 플래너</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <!-- Header Area -->
+    <header id="main-header" class="glass-panel">
+        <div class="header-container">
+            <a href="#" class="logo-area" id="nav-logo">
+                <svg class="logo-icon" viewBox="0 0 100 100" width="40" height="40">
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="url(#logo-grad)" stroke-width="8" />
+                    <path d="M 30 50 L 50 30 L 70 50 L 50 70 Z" fill="url(#logo-grad)" opacity="0.8" />
+                    <circle cx="50" cy="50" r="10" fill="#ffffff" />
+                    <defs>
+                        <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#00f2fe" />
+                            <stop offset="100%" stop-color="#4facfe" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div class="logo-text">
+                    <span class="logo-title">SEJONG</span>
+                    <span class="logo-sub">Smart Tour</span>
+                </div>
+            </a>
+            
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-toggle" aria-label="메뉴 열기">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <!-- Navigation Links -->
+            <nav id="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#home" class="nav-link active" id="btn-nav-home" data-tab="home">소개</a></li>
+                    <li><a href="#explore" class="nav-link" id="btn-nav-explore" data-tab="explore">명소 탐색</a></li>
+                    <li><a href="#planner" class="nav-link" id="btn-nav-planner" data-tab="planner">여행 플래너</a></li>
+                    <li><a href="#info" class="nav-link" id="btn-nav-info" data-tab="info">여행 꿀팁</a></li>
+                </ul>
+            </nav>
+
+            <!-- Quick Controls -->
+            <div class="header-controls">
+                <button id="theme-toggle-btn" class="control-btn" title="테마 변경" aria-label="다크/라이트 테마 변경">
+                    <!-- Sun Icon (Light Mode) -->
+                    <svg class="sun-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <!-- Moon Icon (Dark Mode) -->
+                    <svg class="moon-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <button id="header-cta-btn" class="cta-btn primary-glow-btn" data-tab="planner">시작하기</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main id="main-content">
+        <!-- 1. HOME SECTION -->
+        <section id="tab-home" class="tab-section active-section">
+            <div class="hero-section">
+                <div class="hero-bg" style="background-image: linear-gradient(180deg, rgba(11, 15, 25, 0.4) 0%, rgba(11, 15, 25, 0.95) 100%), url('assets/hero.png');"></div>
+                <div class="hero-content-wrapper container">
+                    <div class="hero-text-area">
+                        <div class="badge-accent glass-panel">South Korea's Eco & Smart City</div>
+                        <h1 class="hero-title" id="dynamic-greeting">미래를 걷는 도시,<br><span class="text-gradient">세종특별자치시</span></h1>
+                        <p class="hero-subtitle">푸른 자연과 최첨단 스마트 기술이 조화롭게 공존하는 대한민국 행정의 중심. 세종시에서 머무는 모든 순간을 특별한 여행으로 계획해 보세요.</p>
+                        
+                        <div class="hero-actions">
+                            <button class="btn btn-primary primary-glow-btn" id="btn-hero-go-explore" data-tab="explore">명소 둘러보기</button>
+                            <button class="btn btn-outline" id="btn-hero-go-planner" data-tab="planner">나만의 일정 짜기</button>
+                        </div>
+                    </div>
+
+                    <!-- Modern Glass Dashboard Stats -->
+                    <div class="hero-dashboard glass-panel animate-fade-in-up">
+                        <div class="dashboard-header">
+                            <span class="dot-indicator pulsing"></span>
+                            <span class="dashboard-title">Sejong Smart City Live Status</span>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <span class="stat-num" id="stat-green">52%</span>
+                                <span class="stat-label">도시 내 녹지 비율 <span class="highlight">(전국 최고)</span></span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-num" id="stat-smart">No.1</span>
+                                <span class="stat-label">국가 스마트시티 시범도시</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-num" id="stat-bike">310+</span>
+                                <span class="stat-label">자전거 도로망 (km)</span>
+                            </div>
+                        </div>
+                        <div class="weather-widget" id="weather-simulation">
+                            <div class="weather-icon-area">
+                                <svg class="weather-svg" viewBox="0 0 24 24" width="36" height="36" stroke="currentColor" stroke-width="2" fill="none">
+                                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                                    <circle cx="12" cy="12" r="5" fill="currentColor"></circle>
+                                </svg>
+                            </div>
+                            <div class="weather-info">
+                                <span class="weather-temp">24.5°C</span>
+                                <span class="weather-desc">세종 호수공원에 불어오는 따스한 봄바람 🌸</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Intro Highlight Section -->
+            <div class="intro-highlights-container container section-padding">
+                <div class="section-title-wrapper text-center">
+                    <h2 class="section-title">왜 <span class="text-gradient">세종특별자치시</span> 인가요?</h2>
+                    <p class="section-subtitle">세종시는 과거와 미래, 도시와 자연이 가장 아름답게 어우러진 친환경 스마트 수도입니다.</p>
+                </div>
+
+                <div class="grid-3-col">
+                    <div class="highlight-card glass-panel hover-lift">
+                        <div class="icon-circle primary-grad">
+                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="white" stroke-width="2" fill="none">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                        </div>
+                        <h3>도심 속 푸른 정원</h3>
+                        <p>국내 최대 규모의 국립세종수목원과 드넓은 호수공원이 도심 중심부에 위치하여 일상 속에서 언제든 대자연의 치유를 느낄 수 있습니다.</p>
+                    </div>
+
+                    <div class="highlight-card glass-panel hover-lift">
+                        <div class="icon-circle secondary-grad">
+                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="white" stroke-width="2" fill="none">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                        </div>
+                        <h3>미래형 친환경 교통</h3>
+                        <p>도로 위의 지하철이라 불리는 첨단 BRT 시스템과 구석구석 펼쳐진 고품격 자전거 전용도로망이 친환경적이고 신속한 여행을 보장합니다.</p>
+                    </div>
+
+                    <div class="highlight-card glass-panel hover-lift">
+                        <div class="icon-circle tertiary-grad">
+                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="white" stroke-width="2" fill="none">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="2" y1="12" x2="22" y2="12"></line>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                        </div>
+                        <h3>빛나는 야경 & 현대 건축</h3>
+                        <p>우리나라 전통 기와와 이응(ㅇ) 한글 자음을 형상화한 이응다리(금강보행교)의 야경 등 차별화된 디자인 랜드마크들이 즐비합니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. EXPLORE SECTION -->
+        <section id="tab-explore" class="tab-section">
+            <div class="container section-padding">
+                <div class="section-title-wrapper flex-between-header">
+                    <div>
+                        <h2 class="section-title">세종의 <span class="text-gradient">보물 같은 명소</span></h2>
+                        <p class="section-subtitle">아름다운 호수공원부터 울창한 정원까지, 취향에 맞는 최고의 랜드마크를 탐색해 보세요.</p>
+                    </div>
+                    <!-- Categories Filtering -->
+                    <div class="filter-container">
+                        <button class="filter-btn active" data-filter="all">전체</button>
+                        <button class="filter-btn" data-filter="nature">자연/힐링 🌲</button>
+                        <button class="filter-btn" data-filter="night">야경/커플 🌙</button>
+                        <button class="filter-btn" data-filter="family">가족/체험 👨‍👩‍👧</button>
+                    </div>
+                </div>
+
+                <!-- Attraction Card Grid -->
+                <div class="attraction-grid" id="explore-card-grid">
+                    <!-- Cards will be dynamically injected by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PLANNER SECTION -->
+        <section id="tab-planner" class="tab-section">
+            <div class="container section-padding">
+                <div class="section-title-wrapper">
+                    <h2 class="section-title">스마트 <span class="text-gradient">나만의 여행 플래너</span></h2>
+                    <p class="section-subtitle">오른쪽 보드에 원하는 명소를 배치해 보세요. 세종 여행 동선을 시각화하고 최적화해 줍니다.</p>
+                </div>
+
+                <div class="planner-layout">
+                    <!-- Left Control & Recommendation Panel -->
+                    <div class="planner-control-panel glass-panel">
+                        <div class="panel-section">
+                            <h3 class="panel-section-title">🗓️ 1단계: 여행 일수 설정</h3>
+                            <div class="duration-selector">
+                                <button class="duration-btn active" id="btn-duration-1" data-days="1">당일치기 코스</button>
+                                <button class="duration-btn" id="btn-duration-2" data-days="2">1박 2일 코스</button>
+                            </div>
+                        </div>
+
+                        <div class="panel-section">
+                            <h3 class="panel-section-title">🧙‍♂️ 2단계: 자동 스마트 추천 코스</h3>
+                            <p class="panel-desc">선호하는 여행 스타일을 고르시면 최고의 일정을 원클릭으로 보드에 채워 드립니다.</p>
+                            <button id="btn-open-wizard" class="btn btn-secondary flex-center gap-sm glow-green-btn">
+                                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+                                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                </svg>
+                                AI 추천 마법사 시작하기
+                            </button>
+                            
+                            <div class="preset-courses-list">
+                                <button class="preset-btn" data-preset="healing">🌲 힐링/자연 정복 코스 (당일)</button>
+                                <button class="preset-btn" data-preset="night">🌙 황홀한 야경 커플 코스 (당일)</button>
+                                <button class="preset-btn" data-preset="family">👨‍👩‍👧 가족 맞춤 체험 코스 (2일)</button>
+                            </div>
+                        </div>
+
+                        <div class="panel-section">
+                            <h3 class="panel-section-title">⚙️ 3단계: 플래너 액션</h3>
+                            <div class="planner-actions-grid">
+                                <button id="btn-clear-planner" class="btn btn-danger btn-sm">🧹 계획 초기화</button>
+                                <button id="btn-copy-planner" class="btn btn-outline btn-sm">📋 텍스트 복사</button>
+                                <button id="btn-print-planner" class="btn btn-primary btn-sm primary-glow-btn">🖨️ 일정표 인쇄 (PDF)</button>
+                            </div>
+                        </div>
+
+                        <!-- Sidebar Quick Drag Attraction list (Fallback helper) -->
+                        <div class="panel-section">
+                            <h3 class="panel-section-title">🏛️ 명소 퀵 서랍</h3>
+                            <p class="panel-desc">원하는 명소 옆의 버튼을 눌러 쉽게 타임라인에 배정하세요.</p>
+                            <div class="quick-attractions-list" id="quick-attractions-drawer">
+                                <!-- JS will populate items with Quick Add (+) buttons -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Timeline & Interactive Itinerary Board -->
+                    <div class="planner-timeline-board glass-panel">
+                        <!-- Day Select Tab Header (Only visible if 2 days selected) -->
+                        <div class="day-tabs-container" id="day-tabs-header" style="display: none;">
+                            <button class="day-tab active" data-day="1">Day 1 (첫째 날)</button>
+                            <button class="day-tab" data-day="2">Day 2 (둘째 날)</button>
+                        </div>
+
+                        <!-- Timeline Slots -->
+                        <div class="timeline-container">
+                            <div class="timeline-path-line"></div>
+                            
+                            <!-- MORNING SLOT -->
+                            <div class="timeline-slot" data-slot="morning">
+                                <div class="slot-header">
+                                    <div class="slot-badge morning-grad">오전</div>
+                                    <span class="slot-time">09:00 ~ 12:00</span>
+                                </div>
+                                <div class="slot-droppable-area" id="slot-morning" data-slot-id="morning">
+                                    <!-- Dynamic items -->
+                                    <div class="empty-slot-msg">오전 시간대에 어울리는 명소를 넣어보세요!</div>
+                                </div>
+                            </div>
+
+                            <!-- AFTERNOON SLOT -->
+                            <div class="timeline-slot" data-slot="afternoon">
+                                <div class="slot-header">
+                                    <div class="slot-badge afternoon-grad">오후</div>
+                                    <span class="slot-time">13:00 ~ 17:00</span>
+                                </div>
+                                <div class="slot-droppable-area" id="slot-afternoon" data-slot-id="afternoon">
+                                    <!-- Dynamic items -->
+                                    <div class="empty-slot-msg">오후 시간대에 어울리는 명소를 넣어보세요!</div>
+                                </div>
+                            </div>
+
+                            <!-- EVENING SLOT -->
+                            <div class="timeline-slot" data-slot="evening">
+                                <div class="slot-header">
+                                    <div class="slot-badge evening-grad">저녁 & 밤</div>
+                                    <span class="slot-time">18:00 ~ 21:00</span>
+                                </div>
+                                <div class="slot-droppable-area" id="slot-evening" data-slot-id="evening">
+                                    <!-- Dynamic items -->
+                                    <div class="empty-slot-msg">아름다운 세종 야경 명소를 넣어보세요!</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive route visualizer -->
+                        <div class="planner-footer-status">
+                            <div class="route-summary">
+                                <span class="summary-icon">📍</span>
+                                <span id="route-summary-text">현재 플래너가 비어 있습니다. 명소를 추가해 나만의 코스를 완성해 보세요.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. TRAVEL INFO & TOOLKIT SECTION -->
+        <section id="tab-info" class="tab-section">
+            <div class="container section-padding">
+                <div class="section-title-wrapper text-center">
+                    <h2 class="section-title">스마트 세종 <span class="text-gradient">여행 백과사전</span></h2>
+                    <p class="section-subtitle">세종특별자치시를 두 배 더 알차게 즐길 수 있는 특별한 대중교통 및 로컬 정보 모음집입니다.</p>
+                </div>
+
+                <div class="info-layout">
+                    <!-- BRT Guide Card -->
+                    <div class="info-card glass-panel">
+                        <div class="info-card-header flex-center gap-md">
+                            <div class="info-icon-wrapper brt-color">🚌</div>
+                            <h3>세종의 지하철, 첨단 BRT 완벽 가이드</h3>
+                        </div>
+                        <div class="info-card-body">
+                            <p>세종시에는 지하철이 없습니다! 대신 철도 수준의 속도와 정시성을 자랑하는 **전용 BRT(간선급행버스) 시스템**이 도시를 종횡무진 달립니다.</p>
+                            <ul class="info-list">
+                                <li><strong>B0 순환 노선 (가장 추천!)</strong>: 세종시 내부를 동그랗게 순환하며 20분 내로 모든 생활권을 이어주는 순환선입니다. 여행자에게 최적!</li>
+                                <li><strong>첨단 BRT 정류장</strong>: 투명 스크린도어, 스마트 대기실, 공기정화 및 안전 장치가 갖추어진 미래형 버스 쉘터를 경험해 보세요.</li>
+                                <li><strong>B1, B2, B3 광역 노선</strong>: 오송역(KTX), 대전역, 청주공항에서 세종시까지 고속 직통 연결 서비스를 제공합니다.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Bicycle Guide Card -->
+                    <div class="info-card glass-panel">
+                        <div class="info-card-header flex-center gap-md">
+                            <div class="info-icon-wrapper bike-color">🚲</div>
+                            <h3>공유 자전거 '어울링' 100% 뽕뽑기</h3>
+                        </div>
+                        <div class="info-card-body">
+                            <p>세종시는 국내 최고 수준의 평탄하고 연속적인 **자전거 도로망(300km 이상)**이 완성된 자전거 천국입니다.</p>
+                            <ul class="info-list">
+                                <li><strong>어울링(Oullim) 서비스</strong>: 거리에 상관없이 단돈 1,000원으로 24시간 동안 무제한 대여 및 반납이 가능합니다 (앱 다운로드 필수).</li>
+                                <li><strong>금강 자전거길 추천 코스</strong>: 세종호수공원 정류장에서 이응다리를 건너 금강 수변 데크를 달리는 코스는 라이더들의 인생 명소입니다.</li>
+                                <li><strong>헬멧 대여 및 안전 서비스</strong>: 어울링 스테이션 곳곳에 안전모가 기본 비치되어 있어 안전하게 스마트 라이딩을 만끽할 수 있습니다.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Local Food Guide Card -->
+                    <div class="info-card glass-panel">
+                        <div class="info-card-header flex-center gap-md">
+                            <div class="info-icon-wrapper food-color">😋</div>
+                            <h3>맛잘알을 위한 세종 로컬 푸드 추천</h3>
+                        </div>
+                        <div class="info-card-body">
+                            <p>세종시의 신도심 힙한 브런치 카페들과 조치원 구도심의 유서 깊은 맛집들이 선사하는 미식의 즐거움을 놓치지 마세요.</p>
+                            <ul class="info-list">
+                                <li><strong>고복저수지 닭볶음탕 & 메기매운탕</strong>: 호수 전경을 바라보며 먹는 매콤하고 깊은 맛의 닭볶음탕과 조치원식 돼지석갈비가 일품입니다.</li>
+                                <li><strong>조치원 전통시장 & 닭떡볶이</strong>: 90년 역사의 조치원 시장에서 파는 원조 파닭과 매콤달콤 환상 케미의 닭떡볶이는 강력 추천 길거리 음식!</li>
+                                <li><strong>금강 뷰 카페 거리</strong>: 이응다리 남서편 및 대평동 수변 라인을 따라 흐르는 멋진 대형 통창 카페들에서 노을빛 차 한잔을 추천합니다.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="main-footer" class="glass-panel">
+        <div class="container footer-content">
+            <div class="footer-left">
+                <p>&copy; 2026 대한민국 세종특별자치시 스마트 여행 가이드. All Rights Reserved.</p>
+                <p class="footer-tech">Designed with modern Vanilla Web Stack (HTML5, CSS3, ES6+)</p>
+            </div>
+            <div class="footer-right">
+                <span class="footer-badge">Green-Smart Capital</span>
+                <span class="footer-badge">Korea Administrative Center</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================== -->
+    <!-- MODAL POPUPS & INTERACTIVE UI ELEMENTS         -->
+    <!-- ============================================== -->
+
+    <!-- 1. ATTRACTION DETAILS MODAL -->
+    <div id="details-modal" class="modal-overlay">
+        <div class="modal-container glass-panel animate-zoom-in">
+            <button class="modal-close-btn" id="btn-close-modal" aria-label="창 닫기">&times;</button>
+            <div class="modal-body-content">
+                <div class="modal-image-wrapper">
+                    <img id="modal-img" src="" alt="명소 대표 이미지">
+                    <div class="modal-tags" id="modal-tags-container"></div>
+                </div>
+                <div class="modal-details-text">
+                    <h2 class="modal-title" id="modal-title">명소 이름</h2>
+                    <h3 class="modal-subtitle" id="modal-subtitle">영문 및 수식구</h3>
+                    
+                    <div class="modal-meta-bar">
+                        <span class="meta-item"><strong class="meta-icon">⭐</strong> 평점: <span id="modal-rating">0.0</span></span>
+                        <span class="meta-item"><strong class="meta-icon">⏱️</strong> 소요시간: <span id="modal-duration">--</span></span>
+                        <span class="meta-item"><strong class="meta-icon">📍</strong> 카테고리: <span id="modal-cat-text">--</span></span>
+                    </div>
+
+                    <div class="modal-desc-box">
+                        <p id="modal-desc">상세 설명이 나타나는 공간입니다.</p>
+                    </div>
+
+                    <div class="modal-tips-box">
+                        <h4>💡 여행 전문가 꿀팁!</h4>
+                        <p id="modal-tips">이 장소를 가장 알차게 둘러볼 수 있는 비밀 정보입니다.</p>
+                    </div>
+
+                    <div class="modal-action-bar">
+                        <div class="modal-info-small">
+                            <div>📍 <strong>주소:</strong> <span id="modal-address">세종시 어딘가</span></div>
+                            <div>⏰ <strong>운영:</strong> <span id="modal-hours">09:00 - 18:00</span></div>
+                        </div>
+                        <button id="modal-add-to-itinerary-btn" class="btn btn-primary primary-glow-btn flex-center gap-xs">
+                            <span>+ 일정에 추가하기</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. AI RECOMMEND WIZARD MODAL -->
+    <div id="wizard-modal" class="modal-overlay">
+        <div class="modal-container glass-panel wizard-container animate-zoom-in">
+            <button class="modal-close-btn" id="btn-close-wizard" aria-label="창 닫기">&times;</button>
+            
+            <!-- Wizard Header -->
+            <div class="wizard-header text-center">
+                <h2>🔮 AI 맞춤 여행 추천 마법사</h2>
+                <p>몇 가지 질문에 답해 주시면 최적의 세종시 여행 계획을 완성해 드립니다.</p>
+                <div class="wizard-steps-indicator">
+                    <span class="step-dot active" data-step="1">1</span>
+                    <span class="step-dot" data-step="2">2</span>
+                    <span class="step-dot" data-step="3">3</span>
+                </div>
+            </div>
+
+            <!-- Wizard Step Contents -->
+            <div class="wizard-steps-wrapper">
+                <!-- STEP 1: COMPANION -->
+                <div class="wizard-step active" id="wizard-step-1">
+                    <h3 class="wizard-question">1. 누구와 함께 여행을 떠나시나요?</h3>
+                    <div class="wizard-options-grid">
+                        <label class="wizard-option-card">
+                            <input type="radio" name="companion" value="solo" checked>
+                            <div class="card-option-content">
+                                <span class="option-icon">🚶</span>
+                                <h4>나홀로 힐링</h4>
+                                <p>느긋하고 조용한 사색의 여행</p>
+                            </div>
+                        </label>
+                        <label class="wizard-option-card">
+                            <input type="radio" name="companion" value="couple">
+                            <div class="card-option-content">
+                                <span class="option-icon">👩‍❤️‍👨</span>
+                                <h4>사랑하는 연인</h4>
+                                <p>로맨틱한 감성과 멋진 야경 위주</p>
+                            </div>
+                        </label>
+                        <label class="wizard-option-card">
+                            <input type="radio" name="companion" value="family">
+                            <div class="card-option-content">
+                                <span class="option-icon">👨‍👩‍👧‍👦</span>
+                                <h4>웃음 가득 가족</h4>
+                                <p>체험 학습과 넓고 안전한 장소</p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- STEP 2: STYLE -->
+                <div class="wizard-step" id="wizard-step-2">
+                    <h3 class="wizard-question">2. 어떤 스타일의 여행을 꿈꾸시나요?</h3>
+                    <div class="wizard-options-grid">
+                        <label class="wizard-option-card">
+                            <input type="radio" name="style" value="nature" checked>
+                            <div class="card-option-content">
+                                <span class="option-icon">🌲</span>
+                                <h4>초록빛 자연 치유</h4>
+                                <p>수목원과 드넓은 호수가 있는 초록 쉼터</p>
+                            </div>
+                        </label>
+                        <label class="wizard-option-card">
+                            <input type="radio" name="style" value="night">
+                            <div class="card-option-content">
+                                <span class="option-icon">🌃</span>
+                                <h4>트렌디 & 야경</h4>
+                                <p>빛나는 랜드마크와 인스타 감성 핫플</p>
+                            </div>
+                        </label>
+                        <label class="wizard-option-card">
+                            <input type="radio" name="style" value="experience">
+                            <div class="card-option-content">
+                                <span class="option-icon">🧪</span>
+                                <h4>체험 & 전망대</h4>
+                                <p>풍성한 볼거리와 세종 전체를 아우르는 조망</p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- STEP 3: TRANS & DURATION -->
+                <div class="wizard-step" id="wizard-step-3">
+                    <h3 class="wizard-question">3. 여행 기간과 주된 이동 수단은 무엇인가요?</h3>
+                    <div class="wizard-sub-section">
+                        <h4>📅 여행 기간</h4>
+                        <div class="wizard-duration-selector flex-center gap-md">
+                            <label class="duration-radio-label">
+                                <input type="radio" name="wizard-days" value="1" checked>
+                                <span>당일치기 (1 Day)</span>
+                            </label>
+                            <label class="duration-radio-label">
+                                <input type="radio" name="wizard-days" value="2">
+                                <span>1박 2일 (2 Days)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="wizard-sub-section margin-top-md">
+                        <h4>🚌 주 이동 수단</h4>
+                        <div class="wizard-duration-selector flex-center gap-md">
+                            <label class="duration-radio-label">
+                                <input type="radio" name="trans" value="public" checked>
+                                <span>대중교통 & 자전거 (BRT, 어울링)</span>
+                            </label>
+                            <label class="duration-radio-label">
+                                <input type="radio" name="trans" value="car">
+                                <span>자가용 / 렌터카</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wizard Navigation Action Bar -->
+            <div class="wizard-footer flex-between">
+                <button id="btn-wizard-prev" class="btn btn-outline" style="visibility: hidden;">이전 단계</button>
+                <button id="btn-wizard-next" class="btn btn-primary primary-glow-btn">다음 단계</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
